@@ -1,5 +1,7 @@
 # Hisense KELON168 IR for Home Assistant
 
+<img src="custom_components/kelon_ir/brand/icon.png" alt="Hisense KELON168 IR icon" width="112" height="112">
+
 An experimental custom integration for Hisense air conditioners that use the **KELON168** protocol. It creates a Home Assistant climate entity and sends infrared commands at 38 kHz through an existing `infrared.*` emitter.
 
 The initial profile is based on the **DG11R2-01** remote. IRremoteESP8266 lists the **Hisense AST-09UW4RVETG00A** under KELON168. Compatibility depends on the indoor unit and remote. Reliable power control on physical hardware is still being validated. [IRremoteESP8266 supported protocols](https://github.com/crankyoldgit/IRremoteESP8266/blob/master/SupportedProtocols.md)
