@@ -5,12 +5,26 @@
         "title": "Configura il condizionatore Hisense",
         "data": {
           "name": "Nome",
-          "emitter": "Emettitore a infrarossi"
-        }
+          "emitter": "Emettitore a infrarossi",
+          "temperature_sensor": "Sensore temperatura ambiente",
+          "humidity_sensor": "Sensore umidità ambiente"
+        },
+        "description": "I sensori ambiente opzionali forniscono le misure correnti mostrate nell'entità climate."
+      },
+      "reconfigure": {
+        "title": "Riconfigura il condizionatore Hisense",
+        "data": {
+          "name": "Nome",
+          "emitter": "Emettitore a infrarossi",
+          "temperature_sensor": "Sensore temperatura ambiente",
+          "humidity_sensor": "Sensore umidità ambiente"
+        },
+        "description": "I sensori ambiente opzionali forniscono le misure correnti mostrate nell'entità climate."
       }
     },
     "abort": {
-      "no_emitters": "Aggiungi prima un emettitore a infrarossi in Home Assistant."
+      "no_emitters": "Aggiungi prima un emettitore a infrarossi in Home Assistant.",
+      "reconfigure_successful": "Le impostazioni del condizionatore Hisense sono state aggiornate."
     },
     "error": {
       "invalid_emitter": "Seleziona un emettitore a infrarossi disponibile."

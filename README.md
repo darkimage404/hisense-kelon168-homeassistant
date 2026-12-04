@@ -4,12 +4,40 @@ An experimental custom integration for Hisense air conditioners that use the **K
 
 The initial profile is based on the **DG11R2-01** remote. IRremoteESP8266 lists the **Hisense AST-09UW4RVETG00A** under KELON168. Compatibility depends on the indoor unit and remote. Reliable power control on physical hardware is still being validated. [IRremoteESP8266 supported protocols](https://github.com/crankyoldgit/IRremoteESP8266/blob/master/SupportedProtocols.md)
 
+## Install from Home Assistant
+
+In Home Assistant **2026.11.3 or later**, open **Settings → Marketplace → Add from link**. Connect GitHub if prompted and paste the repository URL:
+
+```text
+https://github.com/darkimage404/hisense-kelon168-homeassistant
+```
+
+Open **Hisense KELON168 IR**, install it and restart Home Assistant if prompted. Then add the integration under **Settings → Devices & services** and choose your `infrared.*` emitter. On a system that still uses HACS, add the same URL under **HACS → Custom repositories** with the **Integration** category. [Home Assistant Marketplace documentation](https://www.home-assistant.io/integrations/marketplace/#custom-repositories)
+
 ## Manual installation
 
 1. Use Home Assistant **2026.11.3 or later** and set up an infrared emitter that appears as an `infrared.*` entity.
 2. Copy `custom_components/kelon_ir` into the `custom_components` directory in your Home Assistant configuration. The resulting path should be `custom_components/kelon_ir/manifest.json`.
 3. Restart Home Assistant.
 4. Go to **Settings → Devices & services → Add integration**, search for **Hisense KELON168 IR**, give the air conditioner a name and select its infrared emitter.
+
+## Room temperature and humidity
+
+When setting up the integration, you can optionally select an existing room temperature sensor and an existing relative humidity sensor. For a unit you already set up, go to **Settings → Devices & services → Hisense KELON168 IR → ⋮ → Reconfigure**. You can also clear a previously selected sensor there.
+
+Both measurements appear in the climate entity's details and update as their sensors change. To show them directly on a dashboard with climate controls, use a native Tile card. Replace `climate.hisense` with your entity ID. [Home Assistant Tile card documentation](https://www.home-assistant.io/dashboards/tile/)
+
+```yaml
+type: tile
+entity: climate.hisense
+state_content:
+  - state
+  - current_temperature
+  - current_humidity
+features:
+  - type: target-temperature
+  - type: climate-hvac-modes
+```
 
 ## Controls
 

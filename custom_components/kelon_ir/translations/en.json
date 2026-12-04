@@ -5,12 +5,26 @@
         "title": "Set up your Hisense air conditioner",
         "data": {
           "name": "Name",
-          "emitter": "Infrared emitter"
-        }
+          "emitter": "Infrared emitter",
+          "temperature_sensor": "Room temperature sensor",
+          "humidity_sensor": "Room humidity sensor"
+        },
+        "description": "Optional room sensors supply the current readings displayed on the climate entity."
+      },
+      "reconfigure": {
+        "title": "Reconfigure your Hisense air conditioner",
+        "data": {
+          "name": "Name",
+          "emitter": "Infrared emitter",
+          "temperature_sensor": "Room temperature sensor",
+          "humidity_sensor": "Room humidity sensor"
+        },
+        "description": "Optional room sensors supply the current readings displayed on the climate entity."
       }
     },
     "abort": {
-      "no_emitters": "Add an infrared emitter to Home Assistant first."
+      "no_emitters": "Add an infrared emitter to Home Assistant first.",
+      "reconfigure_successful": "The Hisense air conditioner settings were updated."
     },
     "error": {
       "invalid_emitter": "Select an available infrared emitter."
