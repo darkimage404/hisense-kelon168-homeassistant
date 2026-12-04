@@ -1,0 +1,19 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Set up your Hisense air conditioner",
+        "data": {
+          "name": "Name",
+          "emitter": "Infrared emitter"
+        }
+      }
+    },
+    "abort": {
+      "no_emitters": "Add an infrared emitter to Home Assistant first."
+    },
+    "error": {
+      "invalid_emitter": "Select an available infrared emitter."
+    }
+  }
+}

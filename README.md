@@ -1,0 +1,46 @@
+# Hisense KELON168 IR for Home Assistant
+
+An experimental custom integration for Hisense air conditioners that use the **KELON168** protocol. It creates a Home Assistant climate entity and sends infrared commands at 38 kHz through an existing `infrared.*` emitter.
+
+The initial profile is based on the **DG11R2-01** remote. IRremoteESP8266 lists the **Hisense AST-09UW4RVETG00A** under KELON168. Compatibility depends on the indoor unit and remote. Reliable power control on physical hardware is still being validated. [IRremoteESP8266 supported protocols](https://github.com/crankyoldgit/IRremoteESP8266/blob/master/SupportedProtocols.md)
+
+## Manual installation
+
+1. Use Home Assistant **2026.11.3 or later** and set up an infrared emitter that appears as an `infrared.*` entity.
+2. Copy `custom_components/kelon_ir` into the `custom_components` directory in your Home Assistant configuration. The resulting path should be `custom_components/kelon_ir/manifest.json`.
+3. Restart Home Assistant.
+4. Go to **Settings → Devices & services → Add integration**, search for **Hisense KELON168 IR**, give the air conditioner a name and select its infrared emitter.
+
+## Controls
+
+- Heating, cooling, dry and fan-only modes
+- Target temperature from 16 to 30 °C
+- Automatic, low, medium and high fan speeds
+- Power on and off
+
+Home Assistant reports the last requested state. The original remote or a missed IR transmission can put that state out of sync with the unit.
+
+## Power control
+
+KELON168 uses a power toggle. To turn the unit on, the integration sends Turbo Cool (PowerCool), followed by the requested mode. To turn it off, it sends Turbo Cool, Fan Only and then the power toggle. There is a 350 ms pause between frames. The unit may start briefly during the shutdown sequence. [Power sequence reference](https://github.com/Aikidyst/kelon168-ir-homeassistant)
+
+For the first test, start with the air conditioner physically off and its original remote working normally. Select Cool, then check whether the unit stays on. Try changing the target temperature and fan speed, then switch it off. If a command fails, record the indoor unit model, remote model, IR emitter and the unit's response.
+
+## Development
+
+Run the protocol and power sequence tests with Python 3.14 and Home Assistant 2026.11.3 installed.
+
+```sh
+python -m unittest discover -s tests -v
+```
+
+## Credits and development process
+
+This integration was developed with assistance from **ChatGPT (Codex)** for implementation, tests, documentation and debugging. The maintainer tested the integration on a real Hisense unit. The power sequence remains experimental.
+
+- **IRremoteESP8266** documents the KELON168 frame layout, nominal timings, checksums and command fields. Its test suite includes a captured frame used as a reference for these tests. [Protocol source](https://github.com/crankyoldgit/IRremoteESP8266/blob/master/src/ir_Kelon.cpp) · [Upstream tests](https://github.com/crankyoldgit/IRremoteESP8266/blob/master/test/ir_Kelon_test.cpp)
+- **Aikidyst/kelon168-ir-homeassistant** documents the Turbo Cool frame and its timings, the follow-up mode frames, and the Turbo-based workaround for power control. [Reference repository](https://github.com/Aikidyst/kelon168-ir-homeassistant) · [Frame generator](https://github.com/Aikidyst/kelon168-ir-homeassistant/blob/main/kelon168.py)
+
+## License
+
+Licensed under LGPL-2.1-only. See [LICENSE](LICENSE).

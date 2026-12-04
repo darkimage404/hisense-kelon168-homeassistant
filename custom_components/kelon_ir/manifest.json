@@ -1,0 +1,10 @@
+{
+  "domain": "kelon_ir",
+  "name": "Hisense KELON168 IR",
+  "codeowners": [],
+  "config_flow": true,
+  "dependencies": ["infrared"],
+  "integration_type": "device",
+  "iot_class": "local_push",
+  "version": "0.1.5"
+}

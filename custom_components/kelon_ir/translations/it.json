@@ -1,0 +1,19 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Configura il condizionatore Hisense",
+        "data": {
+          "name": "Nome",
+          "emitter": "Emettitore a infrarossi"
+        }
+      }
+    },
+    "abort": {
+      "no_emitters": "Aggiungi prima un emettitore a infrarossi in Home Assistant."
+    },
+    "error": {
+      "invalid_emitter": "Seleziona un emettitore a infrarossi disponibile."
+    }
+  }
+}
