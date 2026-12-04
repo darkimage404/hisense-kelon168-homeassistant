@@ -4,6 +4,10 @@ An experimental custom integration for Hisense air conditioners that use the **K
 
 The initial profile is based on the **DG11R2-01** remote. IRremoteESP8266 lists the **Hisense AST-09UW4RVETG00A** under KELON168. Compatibility depends on the indoor unit and remote. Reliable power control on physical hardware is still being validated. [IRremoteESP8266 supported protocols](https://github.com/crankyoldgit/IRremoteESP8266/blob/master/SupportedProtocols.md)
 
+## Tested IR emitter
+
+**Tuya Local (make-all/tuya-local)** is the only IR emitter integration tested on physical hardware during development of this project. It exposes supported Tuya IR blasters as Home Assistant `infrared.*` emitters. Set up your blaster in Tuya Local first, then select its `infrared.*` entity in **Hisense KELON168 IR**. [Tuya Local repository](https://github.com/make-all/tuya-local) · [Tuya Local IR/RF blaster documentation](https://github.com/make-all/tuya-local#irrf-blasters)
+
 ## Install from Home Assistant
 
 In Home Assistant **2026.11.3 or later**, open **Settings → Marketplace → Add from link**. Connect GitHub if prompted and paste the repository URL:
