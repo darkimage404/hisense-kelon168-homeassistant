@@ -2,7 +2,6 @@
 
 from asyncio import Lock, sleep
 from dataclasses import dataclass, replace
-from math import isfinite
 from typing import Any
 
 from homeassistant.components.climate.const import ClimateEntityFeature, HVACMode
@@ -12,24 +11,18 @@ from homeassistant.components.infrared import (
     InfraredEmitterConsumerEntity,
 )
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.const import (
-    ATTR_TEMPERATURE,
-    ATTR_UNIT_OF_MEASUREMENT,
-    PERCENTAGE,
-    UnitOfTemperature,
-)
+from homeassistant.const import ATTR_TEMPERATURE, UnitOfTemperature
 from homeassistant.core import (
     Event,
     EventStateChangedData,
     HomeAssistant,
-    State,
     callback,
 )
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.event import async_track_state_change_event
-from homeassistant.util.unit_conversion import TemperatureConverter
 
 from .const import CONF_EMITTER, CONF_HUMIDITY_SENSOR, CONF_TEMPERATURE_SENSOR
+from .device import device_info
 from .protocol import (
     CARRIER_HZ,
     FAN_BITS,
@@ -42,6 +35,8 @@ from .protocol import (
     power_cool_timings,
     raw_timings,
 )
+
+from .room import room_reading
 
 POWER_FRAME_DELAY = 0.35
 DEFAULT_MODE = HVACMode.COOL
@@ -95,6 +90,8 @@ class HisenseClimate(InfraredEmitterConsumerEntity, RestoreClimate):
     """Expose the air conditioner's assumed state and climate controls."""
 
     _attr_assumed_state = True
+    _attr_has_entity_name = True
+    _attr_name = None
     _attr_icon = "mdi:air-conditioner"
     _attr_native_temperature_unit = UnitOfTemperature.CELSIUS
     _attr_hvac_modes = [HVACMode.OFF, *(HVACMode(mode) for mode in MODE_BITS)]
@@ -111,7 +108,7 @@ class HisenseClimate(InfraredEmitterConsumerEntity, RestoreClimate):
 
     def __init__(self, entry: ConfigEntry) -> None:
         self._attr_unique_id = entry.entry_id
-        self._attr_name = entry.title
+        self._attr_device_info = device_info(entry)
         self._infrared_emitter_entity_id = entry.data[CONF_EMITTER]
         self._temperature_sensor = entry.data.get(CONF_TEMPERATURE_SENSOR)
         self._humidity_sensor = entry.data.get(CONF_HUMIDITY_SENSOR)
@@ -133,36 +130,15 @@ class HisenseClimate(InfraredEmitterConsumerEntity, RestoreClimate):
         """Return the selected fan speed."""
         return self._settings.fan
 
-    def _sensor_state(self, entity_id: str | None) -> State | None:
-        return self.hass.states.get(entity_id) if entity_id else None
-
-    @staticmethod
-    def _sensor_value(state: State) -> float | None:
-        try:
-            value = float(state.state)
-        except ValueError:
-            return None
-        return value if isfinite(value) else None
-
     @property
     def native_current_temperature(self) -> float | None:
         """Read room temperature from the linked sensor, in Celsius."""
-        if (state := self._sensor_state(self._temperature_sensor)) is None:
-            return None
-        unit = state.attributes.get(ATTR_UNIT_OF_MEASUREMENT)
-        value = self._sensor_value(state)
-        if value is None or unit not in TemperatureConverter.VALID_UNITS:
-            return None
-        return TemperatureConverter.convert(value, unit, UnitOfTemperature.CELSIUS)
+        return room_reading(self.hass, self._temperature_sensor, CONF_TEMPERATURE_SENSOR)
 
     @property
     def current_humidity(self) -> float | None:
         """Read room relative humidity from the linked sensor."""
-        state = self._sensor_state(self._humidity_sensor)
-        if state is None or state.attributes.get(ATTR_UNIT_OF_MEASUREMENT) != PERCENTAGE:
-            return None
-        value = self._sensor_value(state)
-        return value if value is not None and 0 <= value <= 100 else None
+        return room_reading(self.hass, self._humidity_sensor, CONF_HUMIDITY_SENSOR)
 
     @callback
     def _sensor_changed(self, _event: Event[EventStateChangedData]) -> None:

@@ -25,7 +25,7 @@ Open **Hisense KELON168 IR**, install it and restart Home Assistant if prompted.
 
 When setting up the integration, you can optionally select an existing room temperature sensor and an existing relative humidity sensor. For a unit you already set up, go to **Settings → Devices & services → Hisense KELON168 IR → ⋮ → Reconfigure**. You can also clear a previously selected sensor there.
 
-Both measurements appear in the climate entity's details and update as their sensors change. To show them directly on a dashboard with climate controls, use a native Tile card. Replace `climate.hisense` with your entity ID. [Home Assistant Tile card documentation](https://www.home-assistant.io/dashboards/tile/)
+Each configured air conditioner has its own Hisense device page under **Settings → Devices & services**. The page groups the climate controls and the optional read-only temperature and humidity entities. The original sensor entities stay on their original devices. Both readings also appear in the climate entity's details and update as their sensors change. To show them directly on a dashboard with climate controls, use a native Tile card. Replace `climate.hisense` with your entity ID. [Home Assistant Tile card documentation](https://www.home-assistant.io/dashboards/tile/)
 
 ```yaml
 type: tile

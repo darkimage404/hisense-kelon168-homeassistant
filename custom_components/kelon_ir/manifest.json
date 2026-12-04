@@ -8,7 +8,7 @@
   ],
   "integration_type": "device",
   "iot_class": "local_push",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "documentation": "https://github.com/darkimage404/hisense-kelon168-homeassistant",
   "issue_tracker": "https://github.com/darkimage404/hisense-kelon168-homeassistant/issues"
 }

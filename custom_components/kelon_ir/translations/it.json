@@ -27,7 +27,8 @@
       "reconfigure_successful": "Le impostazioni del condizionatore Hisense sono state aggiornate."
     },
     "error": {
-      "invalid_emitter": "Seleziona un emettitore a infrarossi disponibile."
+      "invalid_emitter": "Seleziona un emettitore a infrarossi disponibile.",
+      "invalid_room_sensor": "Seleziona un sensore ambiente originale di un’altra integrazione."
     }
   }
 }
