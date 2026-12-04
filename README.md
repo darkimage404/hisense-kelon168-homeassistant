@@ -12,6 +12,12 @@ The initial profile is based on the **DG11R2-01** remote. IRremoteESP8266 lists 
 
 ## Install from Home Assistant
 
+Use the Marketplace button to open this repository in your Home Assistant instance. After installing and restarting if prompted, use the configuration button to add the integration. Both shortcuts use My Home Assistant.
+
+[![Open the Hisense KELON168 IR repository in Home Assistant Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=darkimage404&repository=hisense-kelon168-homeassistant&category=integration)
+
+[![Add Hisense KELON168 IR to Home Assistant](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=kelon_ir)
+
 In Home Assistant **2026.11.3 or later**, open **Settings → Marketplace → Add from link**. Connect GitHub if prompted and paste the repository URL:
 
 ```text
